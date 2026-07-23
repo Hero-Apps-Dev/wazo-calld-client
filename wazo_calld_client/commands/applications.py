@@ -7,8 +7,8 @@ from ..command import CalldCommand
 class ApplicationsCommand(CalldCommand):
     resource = 'applications'
 
-    def create_node(self, application_uuid, call_ids):
-        headers = self._get_headers()
+    def create_node(self, application_uuid, call_ids, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'nodes')
         body = {'calls': [{'id': call_id} for call_id in call_ids]}
 
@@ -18,15 +18,15 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def delete_node(self, application_uuid, node_uuid):
-        headers = self._get_headers()
+    def delete_node(self, application_uuid, node_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'nodes', node_uuid)
         r = self.session.delete(url, headers=headers)
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def get(self, application_uuid):
-        headers = self._get_headers()
+    def get(self, application_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid)
         r = self.session.get(url, headers=headers)
         if r.status_code != 200:
@@ -34,8 +34,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def list_nodes(self, application_uuid):
-        headers = self._get_headers()
+    def list_nodes(self, application_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'nodes')
         r = self.session.get(url, headers=headers)
         if r.status_code != 200:
@@ -43,8 +43,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def get_node(self, application_uuid, node_uuid):
-        headers = self._get_headers()
+    def get_node(self, application_uuid, node_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'nodes', node_uuid)
         r = self.session.get(url, headers=headers)
         if r.status_code != 200:
@@ -52,8 +52,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def answer_call(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def answer_call(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'answer'
         )
@@ -61,15 +61,15 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def hangup_call(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def hangup_call(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'calls', call_id)
         r = self.session.delete(url, headers=headers)
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def join_node(self, application_uuid, node_uuid, call_id):
-        headers = self._get_headers()
+    def join_node(self, application_uuid, node_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'nodes', node_uuid, 'calls', call_id
         )
@@ -77,8 +77,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def list_calls(self, application_uuid):
-        headers = self._get_headers()
+    def list_calls(self, application_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'calls')
 
         r = self.session.get(url, headers=headers)
@@ -87,8 +87,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def make_call(self, application_uuid, call):
-        headers = self._get_headers()
+    def make_call(self, application_uuid, call, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'calls')
         r = self.session.post(url, json=call, headers=headers)
 
@@ -97,8 +97,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def make_call_to_node(self, application_uuid, node_uuid, call):
-        headers = self._get_headers()
+    def make_call_to_node(self, application_uuid, node_uuid, call, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'nodes', node_uuid, 'calls'
         )
@@ -109,8 +109,10 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def delete_call_from_node(self, application_uuid, node_uuid, call_id):
-        headers = self._get_headers()
+    def delete_call_from_node(
+        self, application_uuid, node_uuid, call_id, tenant_uuid=None
+    ):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'nodes', node_uuid, 'calls', call_id
         )
@@ -119,8 +121,10 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def make_call_user_to_node(self, application_uuid, node_uuid, call):
-        headers = self._get_headers()
+    def make_call_user_to_node(
+        self, application_uuid, node_uuid, call, tenant_uuid=None
+    ):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'nodes', node_uuid, 'calls', 'user'
         )
@@ -131,8 +135,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def send_playback(self, application_uuid, call_id, playback):
-        headers = self._get_headers()
+    def send_playback(self, application_uuid, call_id, playback, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'playbacks'
         )
@@ -143,8 +147,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def delete_playback(self, application_uuid, playback_uuid):
-        headers = self._get_headers()
+    def delete_playback(self, application_uuid, playback_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'playbacks', playback_uuid
         )
@@ -153,36 +157,36 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def snoops(self, application_uuid, call_id, snoop):
-        headers = self._get_headers()
+    def snoops(self, application_uuid, call_id, snoop, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'snoops'
         )
         r = self.session.post(url, json=snoop, headers=headers)
 
-        if r.status_code != 200:
+        if r.status_code != 201:
             self.raise_from_response(r)
 
         return r.json()
 
-    def update_snoop(self, application_uuid, snoop_uuid, snoop):
-        headers = self._get_headers()
+    def update_snoop(self, application_uuid, snoop_uuid, snoop, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'snoops', snoop_uuid)
         r = self.session.put(url, json=snoop, headers=headers)
 
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def delete_snoop(self, application_uuid, snoop_uuid):
-        headers = self._get_headers()
+    def delete_snoop(self, application_uuid, snoop_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'snoops', snoop_uuid)
         r = self.session.delete(url, headers=headers)
 
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def get_snoop(self, application_uuid, snoop_uuid):
-        headers = self._get_headers()
+    def get_snoop(self, application_uuid, snoop_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'snoops', snoop_uuid)
         r = self.session.get(url, headers=headers)
 
@@ -191,8 +195,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def list_snoops(self, application_uuid):
-        headers = self._get_headers()
+    def list_snoops(self, application_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(self.resource, application_uuid, 'snoops')
         r = self.session.get(url, headers=headers)
 
@@ -201,8 +205,8 @@ class ApplicationsCommand(CalldCommand):
 
         return r.json()
 
-    def start_progress(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def start_progress(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'progress', 'start'
         )
@@ -210,8 +214,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def stop_progress(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def stop_progress(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'progress', 'stop'
         )
@@ -219,8 +223,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def start_hold(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def start_hold(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'hold', 'start'
         )
@@ -228,8 +232,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def stop_hold(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def stop_hold(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'hold', 'stop'
         )
@@ -237,8 +241,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def start_moh(self, application_uuid, call_id, moh_uuid):
-        headers = self._get_headers()
+    def start_moh(self, application_uuid, call_id, moh_uuid, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'moh', moh_uuid, 'start'
         )
@@ -246,8 +250,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def stop_moh(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def stop_moh(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'moh', 'stop'
         )
@@ -255,8 +259,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def start_mute(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def start_mute(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'mute', 'start'
         )
@@ -264,8 +268,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def stop_mute(self, application_uuid, call_id):
-        headers = self._get_headers()
+    def stop_mute(self, application_uuid, call_id, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'mute', 'stop'
         )
@@ -273,8 +277,8 @@ class ApplicationsCommand(CalldCommand):
         if r.status_code != 204:
             self.raise_from_response(r)
 
-    def send_dtmf_digits(self, application_uuid, call_id, digits):
-        headers = self._get_headers()
+    def send_dtmf_digits(self, application_uuid, call_id, digits, tenant_uuid=None):
+        headers = self._get_headers(tenant_uuid=tenant_uuid)
         url = self._client.url(
             self.resource, application_uuid, 'calls', call_id, 'dtmf'
         )
